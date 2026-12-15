@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice + Order Automation — Issam</title>
+<meta name="description" content="Interactive demo: turn an order into a VAT invoice, customer message and spreadsheet row automatically. Built by Issam, Shopify & AI automation specialist.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0f0d;--card:#111915;--card2:#16211b;--green:#22c55e;--green2:#16a34a;--gold:#c9a227;--text:#f2f5f3;--muted:#9db3a8;--border:#22352b}
+body{background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55;padding:20px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.logo{font-size:1.5rem;font-weight:800}.logo span{color:var(--green)}
+.badge{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:.85rem}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-bottom:8px}
+h1 em{color:var(--green);font-style:normal}
+.sub{color:var(--muted);max-width:720px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 14px 34px #0008}
+.card h2{font-size:1.05rem;margin-bottom:14px}
+label{display:block;font-size:.83rem;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;background:#0c130f;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:11px 12px;font-size:1rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+.item{border:1px dashed var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;transition:.2s}
+.btn-green{background:var(--green);color:#04150a}.btn-green:hover{background:#4ade80;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{border-color:var(--green)}
+.btn-small{padding:8px 14px;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;color:var(--muted);transition:.3s}
+.step b{display:block;font-size:1.3rem;margin-bottom:4px}
+.step.done{border-color:var(--green);color:var(--text);background:#14532d33}
+.step.done b{color:var(--green)}
+.invoice{background:#fff;color:#14201a;border-radius:14px;padding:22px;font-size:.95rem}
+.invoice h3{font-size:1.25rem}.invoice .muted{color:#5b6b62}
+.invoice table{width:100%;border-collapse:collapse;margin:14px 0}
+.invoice th,.invoice td{padding:8px 6px;border-bottom:1px solid #e3eae5;text-align:left}
+.invoice th:last-child,.invoice td:last-child{text-align:right}
+.totals{margin-left:auto;width:min(280px,100%)}
+.totals div{display:flex;justify-content:space-between;padding:5px 0}
+.totals .grand{font-weight:800;font-size:1.1rem;border-top:2px solid #14201a;margin-top:6px;padding-top:10px}
+pre{background:#0c130f;border:1px solid var(--border);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:.88rem;color:#d7e6dc;max-height:280px;overflow:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.tab.active{background:var(--green);color:#04150a;border-color:var(--green)}
+.hidden{display:none}
+footer{color:var(--muted);text-align:center;margin:26px 0 6px;font-size:.9rem}
+footer a{color:var(--green)}
+@media print{body{background:#fff;padding:0}header,.sub,.steps,.actions,footer,#formCard,#outputCard{display:none!important}.grid{grid-template-columns:1fr}.card{box-shadow:none;border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Issam<span>.</span></div>
+  <div class="badge">AI Automation · Workflow Demo</div>
+</header>
+
+<h1>Invoice + Order <em>Automation</em></h1>
+<p class="sub">One order in — invoice, customer message and spreadsheet row out. The workflow companies use to stop manual invoicing: order received → invoice generated → email/WhatsApp sent → row logged in Sheets.</p>
+
+<div class="steps" id="steps">
+  <div class="step" data-step="1"><b>📥</b>Order received</div>
+  <div class="step" data-step="2"><b>🧾</b>Invoice generated</div>
+  <div class="step" data-step="3"><b>💬</b>Email / WhatsApp message</div>
+  <div class="step" data-step="4"><b>📊</b>Sheets row logged</div>
+</div>
+
+<div class="grid">
+<section class="card" id="formCard">
+  <h2>1 · New order</h2>
+  <div class="row2">
+    <div><label>Customer name</label><input id="custName" value="Sara Benali"></div>
+    <div><label>Customer email / WhatsApp</label><input id="custContact" value="sara@example.com"></div>
+  </div>
+  <div class="row2">
+    <div><label>City</label><input id="custCity" value="Casablanca"></div>
+    <div><label>Currency</label>
+      <select id="currency"><option>MAD</option><option>AED</option><option>USD</option><option>EUR</option></select>
+    </div>
+  </div>
+
+  <label>Items</label>
+  <div id="items"></div>
+  <button class="btn btn-ghost btn-small" id="addItem" type="button">+ Add item</button>
+
+  <div class="row2">
+    <div><label>VAT / Tax %</label><input id="tax" type="number" min="0" step="0.5" value="20"></div>
+    <div><label>Delivery fee</label><input id="delivery" type="number" min="0" step="1" value="30"></div>
+  </div>
+  <label>Notes (optional)</label>
+  <textarea id="notes" rows="2" placeholder="Cash on delivery, call before delivery…">Cash on delivery</textarea>
+
+  <div class="actions">
+    <button class="btn btn-green" id="run" type="button">▶ Run automation</button>
+  </div>
+</section>
+
+<section>
+  <div class="card" id="invoiceCard">
+    <h2>2 · Invoice</h2>
+    <div class="invoice" id="invoice"><p class="muted">Fill the order and press <b>Run automation</b> — the invoice appears here.</p></div>
+    <div class="actions">
+      <button class="btn btn-ghost btn-small" id="printBtn" type="button">🖨 Print / PDF</button>
+      <button class="btn btn-ghost btn-small" id="csvBtn" type="button">⬇ Download CSV</button>
+      <button class="btn btn-ghost btn-small" id="copyBtn" type="button">📋 Copy invoice</button>
+    </div>
+  </div>
+
+  <div class="card" id="outputCard" style="margin-top:18px">
+    <h2>3 · Automation outputs</h2>
+    <div class="tabs">
+      <button class="tab active" data-tab="msg" type="button">Customer message</button>
+      <button class="tab" data-tab="sheet" type="button">Sheets row</button>
+      <button class="tab" data-tab="log" type="button">Workflow log</button>
+    </div>
+    <pre id="out-msg">Run the automation to generate the email / WhatsApp message.</pre>
+    <pre id="out-sheet" class="hidden">Run the automation to generate the spreadsheet row.</pre>
+    <pre id="out-log" class="hidden">Waiting for an order…</pre>
+    <div class="actions">
+      <button class="btn btn-ghost btn-small" id="copyOut" type="button">📋 Copy this output</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>Built by Issam — Shopify, e-commerce & AI automation · <a href="https://issamzedka.github.io/issam-services/">Portfolio</a> · <a href="https://www.fiverr.com/issam_zedka">Fiverr</a></footer>
+</div>
+
+<script>
+var invoiceSeq = 1042;
+var last = null;
+
+function money(n, cur){ return cur + ' ' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+function addItemRow(name, qty, price){
+  var div = document.createElement('div');
+  div.className = 'item';
+  div.innerHTML =
+    '<div class="row">' +
+      '<div><label>Product</label><input class="it-name" value="' + esc(name || '') + '" placeholder="Product name"></div>' +
+      '<div><label>Qty</label><input class="it-qty" type="number" min="1" step="1" value="' + (qty || 1) + '"></div>' +
+      '<div><label>Unit price</label><input class="it-price" type="number" min="0" step="0.01" value="' + (price || 0) + '"></div>' +
+    '</div>' +
+    '<button class="btn btn-ghost btn-small it-remove" type="button" style="margin-top:10px">Remove</button>';
+  div.querySelector('.it-remove').addEventListener('click', function(){
+    if (document.querySelectorAll('.item').length > 1) div.remove();
+  });
+  document.getElementById('items').appendChild(div);
+}
+
+function readOrder(){
+  var items = [];
+  document.querySelectorAll('.item').forEach(function(row){
+    var name = row.querySelector('.it-name').value.trim();
+    var qty = Math.max(1, parseInt(row.querySelector('.it-qty').value, 10) || 1);
+    var price = Math.max(0, parseFloat(row.querySelector('.it-price').value) || 0);
+    if (name) items.push({ name: name, qty: qty, price: price, total: qty * price });
+  });
+  return {
+    customer: document.getElementById('custName').value.trim() || 'Customer',
+    contact: document.getElementById('custContact').value.trim(),
+    city: document.getElementById('custCity').value.trim(),
+    currency: document.getElementById('currency').value,
+    taxRate: Math.max(0, parseFloat(document.getElementById('tax').value) || 0),
+    delivery: Math.max(0, parseFloat(document.getElementById('delivery').value) || 0),
+    notes: document.getElementById('notes').value.trim(),
+    items: items
+  };
+}
+
+function runAutomation(){
+  var o = readOrder();
+  if (!o.items.length){ alert('Add at least one item.'); return; }
+  if (navigator.vibrate) navigator.vibrate(35);
+
+  var now = new Date();
+  var invNo = 'INV-' + now.getFullYear() + '-' + (invoiceSeq++);
+  var dateStr = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  var subtotal = o.items.reduce(function(s, i){ return s + i.total; }, 0);
+  var vat = subtotal * o.taxRate / 100;
+  var grand = subtotal + vat + o.delivery;
+  last = { order: o, invNo: invNo, date: dateStr, subtotal: subtotal, vat: vat, grand: grand };
+
+  // Workflow steps animate in sequence
+  var steps = document.querySelectorAll('.step');
+  steps.forEach(function(s){ s.classList.remove('done'); });
+  steps.forEach(function(s, i){
+    setTimeout(function(){ s.classList.add('done'); }, 250 * (i + 1));
+  });
+
+  var rows = o.items.map(function(i){
+    return '<tr><td>' + esc(i.name) + '</td><td>' + i.qty + '</td><td>' + money(i.price, o.currency) + '</td><td>' + money(i.total, o.currency) + '</td></tr>';
+  }).join('');
+
+  document.getElementById('invoice').innerHTML =
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">' +
+      '<div><h3>INVOICE ' + invNo + '</h3><p class="muted">Issued ' + dateStr + '</p></div>' +
+      '<div style="text-align:right"><b>Issam — E-commerce Services</b><p class="muted">Casablanca, Morocco</p></div>' +
+    '</div>' +
+    '<p style="margin-top:12px"><b>Billed to:</b> ' + esc(o.customer) +
+      (o.contact ? ' · ' + esc(o.contact) : '') + (o.city ? ' · ' + esc(o.city) : '') + '</p>' +
+    '<table><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="totals">' +
+      '<div><span>Subtotal</span><span>' + money(subtotal, o.currency) + '</span></div>' +
+      '<div><span>VAT (' + o.taxRate + '%)</span><span>' + money(vat, o.currency) + '</span></div>' +
+      '<div><span>Delivery</span><span>' + money(o.delivery, o.currency) + '</span></div>' +
+      '<div class="grand"><span>Total due</span><span>' + money(grand, o.currency) + '</span></div>' +
+    '</div>' +
+    (o.notes ? '<p class="muted" style="margin-top:12px">Notes: ' + esc(o.notes) + '</p>' : '') +
+    '<p class="muted" style="margin-top:8px">Thank you for your order.</p>';
+
+  var itemLines = o.items.map(function(i){
+    return '• ' + i.name + ' ×' + i.qty + ' — ' + money(i.total, o.currency);
+  }).join('\n');
+
+  document.getElementById('out-msg').textContent =
+    'Hello ' + o.customer + ' 👋\n' +
+    'Thank you for your order! Your invoice ' + invNo + ' is ready.\n\n' +
+    itemLines + '\n' +
+    'Subtotal: ' + money(subtotal, o.currency) + '\n' +
+    'VAT (' + o.taxRate + '%): ' + money(vat, o.currency) + '\n' +
+    'Delivery: ' + money(o.delivery, o.currency) + '\n' +
+    'Total due: ' + money(grand, o.currency) + '\n\n' +
+    (o.notes ? o.notes + '\n' : '') +
+    'We will confirm delivery shortly. Reply here if anything needs changing.';
+
+  document.getElementById('out-sheet').textContent =
+    'date,invoice,customer,contact,city,items,subtotal,vat,delivery,total,currency,status\n' +
+    [dateStr, invNo, o.customer, o.contact, o.city,
+     o.items.map(function(i){ return i.name + ' x' + i.qty; }).join(' + '),
+     subtotal.toFixed(2), vat.toFixed(2), o.delivery.toFixed(2), grand.toFixed(2),
+     o.currency, 'Invoice sent'].map(csvCell).join(',');
+
+  var t = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+  document.getElementById('out-log').textContent =
+    '[' + t + '] 📥 Order received from ' + o.customer + ' (' + o.items.length + ' item line' + (o.items.length > 1 ? 's' : '') + ')\n' +
+    '[' + t + '] 🧾 Invoice ' + invNo + ' generated — total ' + money(grand, o.currency) + ' incl. ' + o.taxRate + '% VAT\n' +
+    '[' + t + '] 💬 Customer message prepared for ' + (o.contact || 'email/WhatsApp') + '\n' +
+    '[' + t + '] 📊 Row appended to Orders sheet — status: Invoice sent\n' +
+    '[' + t + '] ✅ Workflow complete in under 1 second (demo)';
+
+  document.getElementById('invoiceCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function csvCell(v){
+  v = String(v == null ? '' : v);
+  return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+
+function invoiceText(){
+  if (!last) return '';
+  var o = last.order;
+  var lines = ['INVOICE ' + last.invNo + ' · ' + last.date, 'Billed to: ' + o.customer + (o.city ? ', ' + o.city : ''), ''];
+  o.items.forEach(function(i){ lines.push(i.name + ' ×' + i.qty + ' @ ' + money(i.price, o.currency) + ' = ' + money(i.total, o.currency)); });
+  lines.push('', 'Subtotal: ' + money(last.subtotal, o.currency),
+    'VAT (' + o.taxRate + '%): ' + money(last.vat, o.currency),
+    'Delivery: ' + money(o.delivery, o.currency),
+    'Total due: ' + money(last.grand, o.currency));
+  if (o.notes) lines.push('Notes: ' + o.notes);
+  return lines.join('\n');
+}
+
+function copyText(text, btn){
+  if (!text){ alert('Run the automation first.'); return; }
+  function done(){ var old = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = old; }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { alert(text); }
+    ta.remove();
+  }
+}
+
+document.getElementById('addItem').addEventListener('click', function(){ addItemRow('', 1, 0); });
+document.getElementById('run').addEventListener('click', runAutomation);
+document.getElementById('printBtn').addEventListener('click', function(){
+  if (!last){ alert('Run the automation first.'); return; }
+  window.print();
+});
+document.getElementById('copyBtn').addEventListener('click', function(){ copyText(invoiceText(), this); });
+document.getElementById('csvBtn').addEventListener('click', function(){
+  if (!last){ alert('Run the automation first.'); return; }
+  var o = last.order;
+  var rows = [['invoice','date','customer','contact','city','item','qty','unit_price','line_total','currency']];
+  o.items.forEach(function(i){
+    rows.push([last.invNo, last.date, o.customer, o.contact, o.city, i.name, i.qty, i.price.toFixed(2), i.total.toFixed(2), o.currency]);
+  });
+  rows.push(['','','','','','Subtotal','','',last.subtotal.toFixed(2),o.currency]);
+  rows.push(['','','','','','VAT ' + o.taxRate + '%','','',last.vat.toFixed(2),o.currency]);
+  rows.push(['','','','','','Delivery','','',last.delivery.toFixed(2),o.currency]);
+  rows.push(['','','','','','TOTAL DUE','','',last.grand.toFixed(2),o.currency]);
+  var csv = rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n');
+  var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = last.invNo + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+document.getElementById('copyOut').addEventListener('click', function(){
+  var active = document.querySelector('.tab.active').getAttribute('data-tab');
+  copyText(document.getElementById('out-' + active).textContent, this);
+});
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    ['msg','sheet','log'].forEach(function(k){
+      document.getElementById('out-' + k).classList.toggle('hidden', k !== tab.getAttribute('data-tab'));
+    });
+  });
+});
+
+addItemRow('Gold Ring 18K', 1, 499);
+addItemRow('Gift Box', 2, 25);
+</script>
+</body>
+</html>
