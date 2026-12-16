@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Invoice + Order Automation — Issam</title>
 <meta name="description" content="Interactive demo: turn an order into a VAT invoice, customer message and spreadsheet row automatically. Built by Issam, Shopify & AI automation specialist.">
-<meta property="og:type" content="website"> <meta property="og:title" content="Invoice + Order Automation — Issam"> <meta property="og:description" content="Interactive demo: turn an order into a VAT invoice, customer message and spreadsheet row automatically."> <meta property="og:url" content="https://issamzedka.github.io/invoice-order-automation/"> <meta property="og:image" content="https://issamzedka.github.io/invoice-order-automation/cover.jpg"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:image" content="https://issamzedka.github.io/invoice-order-automation/cover.jpg"> <style>
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0a0f0d;--card:#111915;--card2:#16211b;--green:#22c55e;--green2:#16a34a;--gold:#c9a227;--text:#f2f5f3;--muted:#9db3a8;--border:#22352b}
 body{background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55;padding:20px}
@@ -54,13 +54,35 @@ pre{background:#0c130f;border:1px solid var(--border);border-radius:12px;padding
 footer{color:var(--muted);text-align:center;margin:26px 0 6px;font-size:.9rem}
 footer a{color:var(--green)}
 @media print{body{background:#fff;padding:0}header,.sub,.steps,.actions,footer,#formCard,#outputCard{display:none!important}.grid{grid-template-columns:1fr}.card{box-shadow:none;border:0;padding:0}}
+*{box-sizing:border-box}html,body{overflow-x:hidden}input,select,textarea{max-width:100%;width:100%}
+/* ZedKa language switcher */
+header{flex-wrap:wrap}
+.lang{display:inline-flex;min-width:0;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid var(--border,var(--line,#1e4630));border-radius:999px;padding:3px;background:rgba(13,31,21,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--muted,#a9c4b2);font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2;width:auto;margin:0}
+.lang button:hover{color:var(--green,var(--accent,#2ee06f));transform:none}
+.lang button[aria-pressed="true"]{background:var(--green,var(--accent,#22c55e));color:#04140a}
+.lang button:focus-visible{outline:2px solid var(--gold,#f4c95d);outline-offset:2px}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}}
+[dir="rtl"] .eyebrow,[dir="rtl"] .metric small,[dir="rtl"] .col h3{letter-spacing:0}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right}
+[dir="rtl"] .invoice th:last-child,[dir="rtl"] .invoice td:last-child{text-align:left}
+[dir="rtl"] .totals{margin-left:0;margin-right:auto}
+[dir="rtl"] ul{margin:8px 18px 0 0;padding-right:20px;padding-left:0}
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:right}
+[dir="rtl"] input[type="number"]{direction:ltr;text-align:left}
+[dir="rtl"] .queue-item{text-align:right}
+[dir="rtl"] .queue-item .meta{text-align:left}
+[dir="rtl"] pre{text-align:right}
+[dir="rtl"] #out-sheet{direction:ltr;text-align:left}
+[dir="rtl"] .stat b,[dir="rtl"] .stat strong,[dir="rtl"] .kpi b,[dir="rtl"] .ring,[dir="rtl"] .logo{direction:ltr;unicode-bidi:embed}
 </style>
-</head>
+<meta property="og:image" content="https://issamzedka.github.io/invoice-order-automation/cover.jpg"></head>
 <body>
 <div class="wrap">
 <header>
   <div class="logo">Issam<span>.</span></div>
   <div class="badge">AI Automation · Workflow Demo</div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div>
 </header>
 
 <h1>Invoice + Order <em>Automation</em></h1>
@@ -326,6 +348,120 @@ document.querySelectorAll('.tab').forEach(function(tab){
 
 addItemRow('Gold Ring 18K', 1, 499);
 addItemRow('Gift Box', 2, 25);
+</script>
+
+<script>
+/* ZedKa EN/FR/AR toggle: static + dynamically generated UI text.
+   Original English is kept per node/attribute, so EN restores it exactly. */
+(function(){
+"use strict";
+var I18N={"fr": {"AI Automation · Workflow Demo": "Automatisation IA · Démo du flux de travail", "Invoice + Order": "Factures et commandes", "Automation": "automatisées", "One order in — invoice, customer message and spreadsheet row out. The workflow companies use to stop manual invoicing: order received → invoice generated → email/WhatsApp sent → row logged in Sheets.": "Une commande entre, et tout ressort prêt : la facture, le message au client et la ligne dans le tableau. C'est le flux qui met fin à la facturation manuelle : commande reçue → facture générée → envoi par e-mail/WhatsApp → ligne ajoutée dans Sheets.", "Order received": "Commande reçue", "Invoice generated": "Facture générée", "Email / WhatsApp message": "Message e-mail / WhatsApp", "Sheets row logged": "Ligne ajoutée dans Sheets", "1 · New order": "1 · Nouvelle commande", "Customer name": "Nom du client", "Customer email / WhatsApp": "E-mail / WhatsApp du client", "City": "Ville", "Currency": "Devise", "Items": "Articles", "+ Add item": "+ Ajouter un article", "VAT / Tax %": "TVA / taxe (%)", "Delivery fee": "Frais de livraison", "Notes (optional)": "Notes (facultatif)", "Cash on delivery, call before delivery…": "Paiement à la livraison, appeler avant la livraison…", "▶ Run automation": "▶ Lancer l'automatisation", "Run automation": "Lancer l'automatisation", "2 · Invoice": "2 · Facture", "Fill the order and press": "Remplissez la commande puis cliquez sur", "— the invoice appears here.": "— la facture s'affichera ici.", "🖨 Print / PDF": "🖨 Imprimer / PDF", "⬇ Download CSV": "⬇ Télécharger le CSV", "📋 Copy invoice": "📋 Copier la facture", "3 · Automation outputs": "3 · Résultats de l'automatisation", "Customer message": "Message au client", "Sheets row": "Ligne Sheets", "Workflow log": "Journal du flux", "Run the automation to generate the email / WhatsApp message.": "Lancez l'automatisation pour générer le message e-mail / WhatsApp.", "Run the automation to generate the spreadsheet row.": "Lancez l'automatisation pour générer la ligne du tableau.", "Waiting for an order…": "En attente d'une commande…", "📋 Copy this output": "📋 Copier ce résultat", "Built by Issam — Shopify, e-commerce & AI automation ·": "Conçu par Issam — Shopify, e-commerce et automatisation IA ·", "Product": "Produit", "Qty": "Qté", "Unit price": "Prix unitaire", "Remove": "Retirer", "Product name": "Nom du produit", "Item": "Article", "Total": "Total", "Subtotal": "Sous-total", "Delivery": "Livraison", "Total due": "Total à payer", "Billed to:": "Facturé à :", "Issam — E-commerce Services": "Issam — Services e-commerce", "Casablanca, Morocco": "Casablanca, Maroc", "Thank you for your order.": "Merci pour votre commande.", "Customer": "Client", "Add at least one item.": "Ajoutez au moins un article.", "Run the automation first.": "Lancez d'abord l'automatisation.", "Copied ✓": "Copié ✓", "Portfolio": "Portfolio"}, "ar": {"AI Automation · Workflow Demo": "الأنظمة الذكية · عرض لسير العمل", "Invoice + Order": "التشغيل التلقائي للفواتير", "Automation": "والطلبات", "One order in — invoice, customer message and spreadsheet row out. The workflow companies use to stop manual invoicing: order received → invoice generated → email/WhatsApp sent → row logged in Sheets.": "يدخل الطلب مرة واحدة، ويخرج كل شيء جاهزاً: الفاتورة ورسالة العميل وسطر في جدول البيانات. هكذا تتوقف الفوترة اليدوية: استلام الطلب ← إصدار الفاتورة ← الإرسال عبر البريد الإلكتروني/واتساب ← تسجيل السطر في Sheets.", "Order received": "تم استلام الطلب", "Invoice generated": "تم إصدار الفاتورة", "Email / WhatsApp message": "رسالة البريد الإلكتروني / واتساب", "Sheets row logged": "تم تسجيل السطر في Sheets", "1 · New order": "1 · طلب جديد", "Customer name": "اسم العميل", "Customer email / WhatsApp": "البريد الإلكتروني / واتساب العميل", "City": "المدينة", "Currency": "العملة", "Items": "المنتجات", "+ Add item": "+ إضافة منتج", "VAT / Tax %": "ضريبة القيمة المضافة (%)", "Delivery fee": "رسوم التوصيل", "Notes (optional)": "ملاحظات (اختياري)", "Cash on delivery, call before delivery…": "الدفع عند الاستلام، الاتصال قبل التوصيل…", "▶ Run automation": "▶ تشغيل النظام", "Run automation": "تشغيل النظام", "2 · Invoice": "2 · الفاتورة", "Fill the order and press": "املأ بيانات الطلب ثم اضغط", "— the invoice appears here.": "— وستظهر الفاتورة هنا.", "🖨 Print / PDF": "🖨 طباعة / PDF", "⬇ Download CSV": "⬇ تنزيل ملف CSV", "📋 Copy invoice": "📋 نسخ الفاتورة", "3 · Automation outputs": "3 · نتائج التشغيل التلقائي", "Customer message": "رسالة العميل", "Sheets row": "سطر Sheets", "Workflow log": "سجل سير العمل", "Run the automation to generate the email / WhatsApp message.": "شغّل النظام لإنشاء رسالة البريد الإلكتروني / واتساب.", "Run the automation to generate the spreadsheet row.": "شغّل النظام لإنشاء سطر جدول البيانات.", "Waiting for an order…": "في انتظار طلب…", "📋 Copy this output": "📋 نسخ هذه النتيجة", "Built by Issam — Shopify, e-commerce & AI automation ·": "من إعداد Issam — Shopify والتجارة الإلكترونية والأنظمة الذكية ·", "Product": "المنتج", "Qty": "الكمية", "Unit price": "سعر الوحدة", "Remove": "حذف", "Product name": "اسم المنتج", "Item": "المنتج", "Total": "المجموع", "Subtotal": "المجموع الفرعي", "Delivery": "التوصيل", "Total due": "المبلغ المستحق", "Billed to:": "الفاتورة موجهة إلى:", "Issam — E-commerce Services": "Issam — خدمات التجارة الإلكترونية", "Casablanca, Morocco": "الدار البيضاء، المغرب", "Thank you for your order.": "شكراً لطلبك.", "Customer": "عميل", "Add at least one item.": "أضف منتجاً واحداً على الأقل.", "Run the automation first.": "شغّل النظام أولاً.", "Copied ✓": "تم النسخ ✓", "Portfolio": "معرض الأعمال"}},PATTERNS={"fr": [["^INVOICE ", "", "FACTURE "], ["^Issued ", "", "Émise le "], ["^VAT \\(([\\d.]+)%\\)$", "", "TVA ($1 %)"], ["^Notes: ", "", "Notes : "], ["^Hello ", "m", "Bonjour "], ["Thank you for your order! Your invoice (\\S+) is ready\\.", "", "Merci pour votre commande ! Votre facture $1 est prête."], ["^Subtotal: ", "m", "Sous-total : "], ["^VAT \\(([\\d.]+)%\\): ", "m", "TVA ($1 %) : "], ["^Delivery: ", "m", "Livraison : "], ["^Total due: ", "m", "Total à payer : "], ["We will confirm delivery shortly\\. Reply here if anything needs changing\\.", "", "Nous confirmerons la livraison très vite. Répondez ici si quelque chose doit changer."], ["Order received from (.+) \\((\\d+) item lines?\\)", "", "Commande reçue de $1 ($2 ligne(s) d'articles)"], ["Invoice (\\S+) generated — total (.+) incl\\. ([\\d.]+)% VAT", "", "Facture $1 générée — total $2, TVA de $3 % incluse"], ["Customer message prepared for ", "", "Message client préparé pour "], ["Row appended to Orders sheet — status: Invoice sent", "", "Ligne ajoutée à la feuille Commandes — statut : facture envoyée"], ["Workflow complete in under 1 second \\(demo\\)", "", "Flux terminé en moins d'une seconde (démo)"], ["Cash on delivery", "g", "Paiement à la livraison"], ["^Billed to: ", "m", "Facturé à : "]], "ar": [["^INVOICE ", "", "فاتورة "], ["^Issued ", "", "صدرت بتاريخ "], ["^VAT \\(([\\d.]+)%\\)$", "", "ضريبة القيمة المضافة ($1٪)"], ["^Notes: ", "", "ملاحظات: "], ["^Hello ", "m", "مرحباً "], ["Thank you for your order! Your invoice (\\S+) is ready\\.", "", "شكراً لطلبك! فاتورتك $1 جاهزة."], ["^Subtotal: ", "m", "المجموع الفرعي: "], ["^VAT \\(([\\d.]+)%\\): ", "m", "ضريبة القيمة المضافة ($1٪): "], ["^Delivery: ", "m", "التوصيل: "], ["^Total due: ", "m", "المبلغ المستحق: "], ["We will confirm delivery shortly\\. Reply here if anything needs changing\\.", "", "سنؤكد موعد التوصيل قريباً. ردّ هنا إذا احتجت إلى أي تعديل."], ["Order received from (.+) \\((\\d+) item lines?\\)", "", "تم استلام طلب من $1 ($2 سطر من المنتجات)"], ["Invoice (\\S+) generated — total (.+) incl\\. ([\\d.]+)% VAT", "", "تم إصدار الفاتورة $1 — المجموع $2 شاملاً ضريبة $3٪"], ["Customer message prepared for ", "", "تم تجهيز رسالة العميل لـ "], ["Row appended to Orders sheet — status: Invoice sent", "", "تمت إضافة سطر إلى جدول الطلبات — الحالة: أُرسلت الفاتورة"], ["Workflow complete in under 1 second \\(demo\\)", "", "اكتمل سير العمل في أقل من ثانية (عرض تجريبي)"], ["Cash on delivery", "g", "الدفع عند الاستلام"], ["^Billed to: ", "m", "الفاتورة موجهة إلى: "]]},META={"en": {"title": "Invoice + Order Automation — Issam", "langLabel": "Language", "desc": "Interactive demo: turn an order into a VAT invoice, customer message and spreadsheet row automatically. Built by Issam, Shopify & AI automation specialist."}, "fr": {"title": "Factures et commandes automatisées — Issam", "langLabel": "Langue", "desc": "Démo interactive : transformez une commande en facture avec TVA, message client et ligne de tableau, automatiquement. Conçu par Issam, spécialiste Shopify et automatisation IA."}, "ar": {"title": "التشغيل التلقائي للفواتير والطلبات — Issam", "langLabel": "اللغة", "desc": "عرض تفاعلي: حوّل الطلب تلقائياً إلى فاتورة شاملة الضريبة ورسالة للعميل وسطر في جدول البيانات. من إعداد Issam، متخصص Shopify والأنظمة الذكية."}},EXCLUDE="#out-sheet";
+var cur="en",tracked=[],attrTracked=[],btns=[].slice.call(document.querySelectorAll(".lang button[data-lang]"));
+/* Options without a value attribute would otherwise change value when their
+   label is translated, which could alter demo logic (e.g. channel scoring).
+   Pin each such option's value to its original English label first. */
+[].slice.call(document.querySelectorAll("option")).forEach(function(o){
+  if(!o.hasAttribute("value"))o.setAttribute("value",o.textContent.trim());});
+function excluded(el){
+  return !el||!!el.closest("script,style,textarea,.lang"+(EXCLUDE?","+EXCLUDE:""));}
+function translate(s,l){
+  if(l==="en"||!s||!s.trim())return s;
+  var dict=I18N[l]||{},trim=s.trim(),key=trim.replace(/\s+/g," ");
+  if(Object.prototype.hasOwnProperty.call(dict,trim)||Object.prototype.hasOwnProperty.call(dict,key)){
+    var v=Object.prototype.hasOwnProperty.call(dict,trim)?dict[trim]:dict[key];
+    return s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0];}
+  var out=s,pats=PATTERNS[l]||[];
+  for(var i=0;i<pats.length;i++){out=out.replace(new RegExp(pats[i][0],pats[i][1]||"g"),pats[i][2]);}
+  return out;}
+function revOrig(s){
+  /* If the app restores a label it read while translated (e.g. copy buttons),
+     map the translated value back to its English original. */
+  if(cur==="en")return s;
+  var dict=I18N[cur]||{},trim=s.trim();
+  for(var k in dict)if(dict[k]===trim)
+    return s.match(/^\s*/)[0]+k+s.match(/\s*$/)[0];
+  return s;}
+function trackText(n){
+  for(var i=0;i<tracked.length;i++)if(tracked[i].n===n)return tracked[i];
+  var it={n:n,orig:revOrig(n.nodeValue),applied:n.nodeValue};tracked.push(it);return it;}
+function collectText(root){
+  if(root.nodeType===3){if(root.nodeValue.trim()&&!excluded(root.parentElement))trackText(root);return;}
+  if(root.nodeType!==1||excluded(root))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    return (n.nodeValue.trim()&&!excluded(n.parentElement))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  while(w.nextNode())trackText(w.currentNode);}
+var ATTRS=["placeholder","aria-label","title","alt"];
+function collectAttrs(root){
+  var els=[];
+  if(root.nodeType===1){els.push(root);
+    [].slice.call(root.querySelectorAll("[placeholder],[aria-label],[title],[alt]")).forEach(function(e){els.push(e);});}
+  els.forEach(function(el){
+    if(excluded(el))return;
+    ATTRS.forEach(function(a){
+      if(!el.hasAttribute(a))return;
+      for(var i=0;i<attrTracked.length;i++)
+        if(attrTracked[i].el===el&&attrTracked[i].a===a)return;
+      attrTracked.push({el:el,a:a,orig:el.getAttribute(a),applied:el.getAttribute(a)});});});}
+function apply(){
+  tracked=tracked.filter(function(it){return it.n.isConnected;});
+  tracked.forEach(function(it){
+    var v=translate(it.orig,cur);
+    if(it.n.nodeValue!==v)it.n.nodeValue=v;
+    it.applied=v;});
+  attrTracked=attrTracked.filter(function(it){return it.el.isConnected;});
+  attrTracked.forEach(function(it){
+    var v=translate(it.orig,cur);
+    if(it.el.getAttribute(it.a)!==v)it.el.setAttribute(it.a,v);
+    it.applied=v;});}
+var observer=new MutationObserver(function(muts){
+  observer.disconnect();
+  muts.forEach(function(m){
+    if(m.type==="characterData"){
+      var n=m.target;
+      if(!n.nodeValue.trim()||excluded(n.parentElement))return;
+      var it=trackText(n);
+      if(n.nodeValue!==it.applied)it.orig=revOrig(n.nodeValue);
+    }else if(m.type==="attributes"){
+      var el=m.target;
+      if(excluded(el)||ATTRS.indexOf(m.attributeName)<0)return;
+      collectAttrs(el);
+      attrTracked.forEach(function(it){
+        if(it.el===el&&it.a===m.attributeName&&el.getAttribute(it.a)!==it.applied)
+          it.orig=el.getAttribute(it.a);});
+    }else{
+      [].slice.call(m.addedNodes).forEach(function(node){collectText(node);collectAttrs(node);});
+    }});
+  apply();observe();});
+function observe(){
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true,
+    attributes:true,attributeFilter:ATTRS});}
+function setLang(l,fromClick){
+  if(["en","fr","ar"].indexOf(l)<0)l="en";
+  cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  observer.disconnect();apply();observe();
+  var m=META[l];
+  if(m){document.title=m.title;
+    var md=document.querySelector('meta[name="description"]');
+    if(md)md.setAttribute("content",m.desc);
+    var sw=document.querySelector(".lang");
+    if(sw)sw.setAttribute("aria-label",m.langLabel);}
+  btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false");});
+  try{localStorage.setItem("zedkaLang",l);}catch(e){}
+  if(fromClick){try{var u=new URL(location.href);u.searchParams.set("lang",l);
+    history.replaceState(null,"",u);}catch(e){}}}
+btns.forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang,true);});});
+/* Translate known alert() messages too, without touching their logic. */
+var nativeAlert=window.alert;
+window.alert=function(msg){nativeAlert.call(window,translate(String(msg),cur));};
+collectText(document.body);collectAttrs(document.body);
+var start="en";
+try{var q=new URLSearchParams(location.search).get("lang");
+  start=q||localStorage.getItem("zedkaLang")||"en";}catch(e){}
+setLang(start,false);
+observe();
+})();
 </script>
 </body>
 </html>
