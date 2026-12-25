@@ -1,29 +1,66 @@
 # Invoice + Order Automation
 
-Interactive demo of the order-to-invoice workflow companies use to stop manual invoicing.
+![Cover](cover.jpg)
 
 **Live demo:** https://issamzedka.github.io/invoice-order-automation/
+**Portfolio:** https://issamzedka.github.io/issam-services/
 
-## What it does
+## Problem
 
-1. **Order received** — customer, contact, city, items (name / qty / unit price), VAT %, delivery fee, notes.
-2. **Invoice generated** — automatic invoice number (`INV-YYYY-NNNN`), subtotal, VAT, delivery and total due, in MAD / AED / USD / EUR.
-3. **Email / WhatsApp message** — ready-to-send customer message with the full breakdown.
-4. **Sheets row logged** — one CSV row per order for an Orders spreadsheet (date, invoice, customer, items, totals, status).
+Manual invoicing wastes time and introduces total/tax calculation errors.
 
-## Actions
+## Solution
 
-- **Print / PDF** — clean print layout with only the invoice.
-- **Download CSV** — invoice line items + totals as a spreadsheet file.
-- **Copy invoice / Copy output** — paste into email, WhatsApp or Sheets.
+Generates invoices from order details with automatic totals, ready to send to the customer.
 
-## Why it matters
+## Features
 
-Manual invoicing is slow and error-prone. This workflow turns every order into a correct VAT invoice, a customer message and a logged spreadsheet row in one click — the same pattern I set up for Shopify stores and small businesses with AI automation tools (n8n / Make / Zapier + Sheets + WhatsApp/email).
+- Invoice generation from order data
+- Automatic subtotal/tax/total calculation
+- Customer and item management
+- Print/share-ready invoice layout
 
-## Tech
+## How it works
 
-Single-file HTML/CSS/JavaScript, no dependencies, responsive dark-green design, works offline after load.
+1. Order details entered
+2. Invoice calculated and generated
+3. Invoice sent to customer
 
-Built by **Issam** — Shopify, e-commerce & AI automation specialist.
-Portfolio: https://issamzedka.github.io/issam-services/ · Fiverr: https://www.fiverr.com/issam_zedka
+## Tech stack
+
+HTML, CSS, JavaScript (static demo); production: Shopify/WooCommerce + accounting sync
+
+## Repository structure
+
+```text
+.
+├── index.html          # Live demo (GitHub Pages entry point)
+├── docs/
+│   ├── architecture.md # System design and data flow
+│   └── setup.md        # Local run + production setup
+├── .gitignore
+└── README.md
+```
+
+## Running locally
+
+No build step. Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Production version
+
+This repository is the interactive demo. The production build connects the
+same flow to real systems (store platform, WhatsApp Business API, CRM/Sheets,
+n8n workflows) with the client's own credentials — see
+[docs/setup.md](docs/setup.md). No real customer data or credentials are
+stored in this repository.
+
+## Author
+
+**Issam ZedKa — ZedKa Automation**
+AI automation for e-commerce: WhatsApp orders, COD confirmation, automatic
+invoices and fast customer replies for Shopify and WordPress/WooCommerce.
